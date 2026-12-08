@@ -38,7 +38,7 @@ const features = () => {
         <Cards
           head="AI Career Assistant"
           body="Ask questions.get guidance and receive personalized advice anytime."
-          icon={<img src="\public\logo.png" alt="Logo" />}
+          icon={<img src="/logo.png" alt="Logo" />}
         />
       </div>
     </div>

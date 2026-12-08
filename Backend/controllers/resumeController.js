@@ -4,6 +4,7 @@ import { PDFParse } from "pdf-parse";
 import ResumeModel from "../models/Resume.js";
 import ResumeAnalysisModel from "../models/ResumeAnalysis.js";
 import { analyzeResumeWithAI } from "../utils/aiAnalyzer.js";
+import { createRoadmapFromAI } from "./roadmapController.js";
 
 // ===============================
 // Analyze Resume
@@ -60,6 +61,16 @@ export const analyzeResume = async (req, res) => {
       strengths: aiResult.strengths,
       missingSkills: aiResult.missingSkills,
       suggestions: aiResult.suggestions,
+      skillProgress: aiResult.skillProgress,
+    });
+
+    // Save the AI generated learning roadmap
+    await createRoadmapFromAI({
+      userId: req.user.id,
+      resumeId: resume._id,
+      targetRole,
+      roadmap: aiResult.roadmap,
+      weeklyPlan: aiResult.weeklyPlan,
     });
 
     return res.status(201).json({
@@ -81,6 +92,7 @@ export const analyzeResume = async (req, res) => {
 // ===============================
 
 export const uploadResume = async (req, res) => {
+  let parser;
   try {
     if (!req.file) {
       return res.status(400).json({
@@ -91,10 +103,10 @@ export const uploadResume = async (req, res) => {
     console.log("Uploaded file:", req.file);
 
     // Read uploaded PDF
-    const dataBuffer = fs.readFileSync(req.file.path);
+    const dataBuffer = await fs.promises.readFile(req.file.path);
 
     // Extract text from PDF
-    const parser = new PDFParse({
+    parser = new PDFParse({
       data: dataBuffer,
     });
 
@@ -110,9 +122,6 @@ export const uploadResume = async (req, res) => {
       extractedText: data.text,
     });
 
-    // Destroy parser
-    await parser.destroy();
-
     return res.status(201).json({
       msg: "Resume uploaded and text extracted successfully",
       resume,
@@ -124,6 +133,11 @@ export const uploadResume = async (req, res) => {
       msg: "Resume upload failed",
       error: error.message,
     });
+  } finally {
+    // Destroy parser
+    if (parser) {
+      await parser.destroy();
+    }
   }
 };
 

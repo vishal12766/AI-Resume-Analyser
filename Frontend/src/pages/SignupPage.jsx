@@ -1,6 +1,6 @@
 import React, { useState,useEffect } from 'react'
 import Logo from '../components/logo'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../contexts/authContext'
 
 
@@ -12,7 +12,9 @@ const SignupPage = () => {
   const [Email, setEmail] = useState("")
   const [Role, setRole] = useState("")
   const [Password, setPassword] = useState("")
-  const {handleGoogleLogin, googelInitialize} = useAuth();
+  const [error, setError] = useState("")
+  const {handleGoogleLogin, googelInitialize, getUser} = useAuth();
+  const navigate = useNavigate();
 
   const handleSignup = async (e) =>{
     e.preventDefault();
@@ -33,8 +35,9 @@ const SignupPage = () => {
       setError(data.msg);
       return;
     }
-    console.log(data);
-    window.open("/dashboard","_blank")
+
+    await getUser();
+    navigate("/dashboard")
     
   }
 
@@ -43,7 +46,7 @@ const SignupPage = () => {
     }, []);
   
   return (
-    <div className=" h-screen items-center justify-end flex bg-[url('/public/ai-career-copilot.png')] bg-cover ">
+    <div className=" h-screen items-center justify-end flex bg-[url('/ai-career-copilot.png')] bg-cover ">
       <div className="absolute top-12 left-16 z-20 text-3xl">
         <Logo color="text-white"/>
       </div>
@@ -60,6 +63,10 @@ const SignupPage = () => {
               <div id="google-button"></div>
             </div>
           </div>
+
+      {error && (
+        <p className="text-red-500 text-sm text-center">{error}</p>
+      )}
 
       <form onSubmit={handleSignup}  className="space-y-4">
         <div>

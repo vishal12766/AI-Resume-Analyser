@@ -435,3 +435,80 @@ FINAL INSTRUCTIONS:
     throw error;
   }
 };
+
+export const matchJobsWithAI = async (resumeText, targetRole, jobs) => {
+  try {
+    const jobList = jobs.map((job, index) => ({
+      index,
+      title: job.title,
+      company: job.company,
+      location: job.location,
+      description: job.description,
+    }));
+
+    const prompt = `
+You are an expert technical recruiter.
+
+Compare the candidate's resume against each job listing for the target role and rate how well the candidate matches.
+
+TARGET ROLE:
+${targetRole}
+
+RESUME:
+${resumeText}
+
+JOB LISTINGS (JSON):
+${JSON.stringify(jobList, null, 2)}
+
+For each job, calculate a match percentage between 1 and 100 based on skills, experience level, and requirements, and give a short reason. Identify missing requirements when relevant.
+
+Rules:
+- Only evaluate the provided job listings by their "index".
+- Return exactly one entry per provided listing.
+- Never invent companies, job titles, salaries, or application links.
+
+Return ONLY a valid JSON object using exactly this structure:
+
+{
+  "matches": [
+    {
+      "index": 0,
+      "matchPercentage": 0,
+      "reason": "",
+      "missingRequirements": []
+    }
+  ]
+}
+`;
+
+    const completion = await groq.chat.completions.create({
+      model: "openai/gpt-oss-120b",
+      messages: [{ role: "user", content: prompt }],
+      temperature: 0.2,
+      response_format: { type: "json_object" },
+    });
+
+    const raw = completion.choices[0]?.message?.content;
+
+    if (!raw) {
+      throw new Error("AI returned an empty response.");
+    }
+
+    const cleaned = String(raw)
+      .replace(/```json/gi, "")
+      .replace(/```/g, "")
+      .trim();
+
+    const parsed = JSON.parse(cleaned);
+
+    if (!Array.isArray(parsed.matches)) {
+      throw new Error("AI returned an invalid job match structure.");
+    }
+
+    return parsed.matches;
+  } catch (error) {
+    console.log("AI Job Match Error:", error.message);
+    throw error;
+  }
+};
+

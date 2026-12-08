@@ -8,7 +8,7 @@ const LoginPage = () => {
   const [Email, setEmail] = useState("");
   const [Password, setPassword] = useState("");
   const [error, setError] = useState(false);
-  const {handleGoogleLogin, googelInitialize} =useAuth();
+  const {handleGoogleLogin, googelInitialize, getUser} =useAuth();
 
   const navigate = useNavigate();
 
@@ -29,10 +29,9 @@ const LoginPage = () => {
       setError(data.msg);
       return;
     }
-    console.log(data);
-    if(response.status==200){
-      navigate("/dashboard")
-    }
+
+    await getUser();
+    navigate("/dashboard");
   };
 
   useEffect(() => {

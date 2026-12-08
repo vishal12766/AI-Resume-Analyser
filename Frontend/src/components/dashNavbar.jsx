@@ -44,6 +44,18 @@ const DashNavbar = () => {
           >
             Roadmap
           </Link>
+          <Link
+            to="/assistance"
+            className="focus:text-white hover:text-white transition"
+          >
+            AI Assistant
+          </Link>
+          <Link
+            to="/settings"
+            className="focus:text-white hover:text-white transition"
+          >
+            Settings
+          </Link>
         </div>
         <div className="flex items-center gap-3">
           <button className="w-9 h-9 rounded-full bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/20 transition">
@@ -51,13 +63,16 @@ const DashNavbar = () => {
           </button>
           {!loading && user && (
             <div className="hidden sm:flex items-center gap-2">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-sm">
+              <Link
+                to="/profile"
+                className="w-9 h-9 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center font-bold text-sm"
+              >
                 {user.Name?.charAt(0).toUpperCase()}
-              </div>
-              <div className="hidden lg:block">
+              </Link>
+              <Link to="/profile" className="hidden lg:block">
                 <p className="text-xs font-semibold text-white">{user.Name}</p>
                 <p className="text-[10px] text-slate-500"> {user.Role} </p>
-              </div>
+              </Link>
               <div className="w-9 h-9 rounded-lg bg-white/10 border border-white/10 flex items-center justify-center hover:bg-white/20 transition">
                 <button onClick={handleLogout}>
                   <i className="fa-solid fa-right-from-bracket"></i>

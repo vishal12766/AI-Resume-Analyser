@@ -2,6 +2,7 @@ import { getUser, setUser } from "../utils/authToken.js";
 import UserModel from "../models/User.js";
 import { OAuth2Client } from "google-auth-library";
 import { configDotenv } from "dotenv";
+import { hashPassword, verifyPassword } from "../utils/password.js";
 
 configDotenv();
 
@@ -98,7 +99,7 @@ export const signup = async (req, res) => {
         Email,
         Name,
         Role,
-        Password,
+        Password: Password ? hashPassword(Password) : undefined,
       });
 
       const token = setUser(user);
@@ -144,7 +145,7 @@ export const login = async (req, res) => {
       });
     }
 
-    if (user.Password !== Password) {
+    if (!verifyPassword(Password, user.Password)) {
       return res.status(400).json({
         msg: "Incorrect password",
       });

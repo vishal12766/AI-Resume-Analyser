@@ -5,13 +5,16 @@ import App from "./App.jsx";
 import { BrowserRouter } from "react-router";
 import { AuthProvider } from "./contexts/authContext.jsx";
 import { ResumeProvider } from "./contexts/resumeContext.jsx";
+import { JobsProvider } from "./contexts/jobsContext.jsx";
 
 
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <AuthProvider>
       <ResumeProvider>
-        <App />
+        <JobsProvider>
+          <App />
+        </JobsProvider>
       </ResumeProvider>
     </AuthProvider>
   </BrowserRouter>,

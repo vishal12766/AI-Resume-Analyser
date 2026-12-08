@@ -38,27 +38,54 @@ const resumeAnalysisSchema = new mongoose.Schema({
     default: [],
   },
 
-  // skillProgress: {
-  //       overallPercentage: {
-  //         type: Number,
-  //         default: 0,
-  //       },
+  skillProgress: {
+    overallPercentage: {
+      type: Number,
+      default: 0,
+    },
 
-  //       existingSkills: {
-  //         type: [String],
-  //         default: [],
-  //       },
+    existingSkills: {
+      type: [String],
+      default: [],
+    },
 
-  //       missingSkills: {
-  //         type: [String],
-  //         default: [],
-  //       },
+    missingSkills: {
+      type: [String],
+      default: [],
+    },
 
-  //       skillBreakdown: {
-  //         type: [mongoose.Schema.Types.Mixed],
-  //         default: [],
-  //       },
-  //     },
+    skillBreakdown: {
+      type: [mongoose.Schema.Types.Mixed],
+      default: [],
+    },
+  },
+
+  jobMatch: {
+    averageMatch: {
+      type: Number,
+      default: null,
+    },
+
+    bestMatch: {
+      type: Number,
+      default: null,
+    },
+
+    jobCount: {
+      type: Number,
+      default: 0,
+    },
+
+    role: {
+      type: String,
+      default: "",
+    },
+
+    updatedAt: {
+      type: Date,
+      default: null,
+    },
+  },
 
   createdAt: {
     type: Date,

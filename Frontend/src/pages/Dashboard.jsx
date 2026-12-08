@@ -1,4 +1,4 @@
-import { React, useState } from "react";
+import { React, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 import { useAuth } from "../contexts/authContext";
@@ -11,14 +11,14 @@ import Progress from "../components/progress";
 
 import { useResume } from "../contexts/resumeContext";
 
+const API = "http://localhost:3001";
+const STAGES = ["beginner", "intermediate", "advanced"];
+
 const Dashboard = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
-  const [Resume_Score, setResume_Score] = useState(0);
-  const [Skill_Progress, setSkill_Progress] = useState(0);
-  const [Job_Matches, setJob_Matches] = useState(0);
-  const [Roadmap_Progress, setRoadmap_Progress] = useState(0);
+  const [roadmapProgress, setRoadmapProgress] = useState(null);
 
   const {
     file,
@@ -33,6 +33,33 @@ const Dashboard = () => {
     handleAnalyze,
   } = useResume();
 
+  // Load roadmap progress
+  useEffect(() => {
+    const loadRoadmapProgress = async () => {
+      try {
+        const response = await fetch(`${API}/roadmap/latest`, {
+          credentials: "include",
+        });
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+        const roadmap = data.roadmap;
+
+        const tasks = STAGES.flatMap((stage) => roadmap[stage] || []);
+        const done = tasks.filter((task) => task.completed).length;
+
+        setRoadmapProgress(
+          tasks.length > 0 ? Math.round((done / tasks.length) * 100) : 0,
+        );
+      } catch (err) {
+        console.log("Load roadmap progress error:", err);
+      }
+    };
+
+    loadRoadmapProgress();
+  }, []);
+
   // Analyze resume from Dashboard
   const analyzeFromDashboard = async () => {
     const result = await handleAnalyze();
@@ -41,8 +68,6 @@ const Dashboard = () => {
       navigate("/resume");
     }
   };
-
-  console.log(analysis);
 
   return (
     <div className="min-h-screen">
@@ -83,13 +108,22 @@ const Dashboard = () => {
 
           <Stats
             title="Job Matches"
-            score={Job_Matches}
+            score={
+              analysis?.jobMatch?.jobCount
+                ? `${analysis.jobMatch.jobCount}`
+                : "--"
+            }
+            increment={
+              typeof analysis?.jobMatch?.averageMatch === "number"
+                ? `${analysis.jobMatch.averageMatch}% avg`
+                : undefined
+            }
             icon={<i className="fa-solid fa-briefcase text-cyan-400"></i>}
           />
 
           <Stats
             title="Roadmap Progress"
-            score={`${Roadmap_Progress}%`}
+            score={roadmapProgress !== null ? `${roadmapProgress}%` : "--"}
             icon={<i className="fa-solid fa-route text-pink-400"></i>}
           />
         </section>

@@ -7,6 +7,7 @@ import ResumeAnalysisPage from "./pages/ResumeAnalysisPage";
 import JobDetailsPage from "./pages/JobDetailsPage";
 import SkillsCareerRoadmapPage from "./pages/SkillsCareerRoadmapPage";
 import SettingPage from "./pages/SettingPage";
+import ProfilePage from "./pages/ProfilePage";
 import AIAssistancePage from "./pages/AIAssistancePage";
 import DashboardLayout from "./components/DashboardLayout";
 function App() {
@@ -23,6 +24,7 @@ function App() {
         <Route path="/jobs" element={<JobDetailsPage />} />
         <Route path="/roadmap" element={<SkillsCareerRoadmapPage />} />
         <Route path="/settings" element={<SettingPage />} />
+        <Route path="/profile" element={<ProfilePage />} />
         <Route path="/assistance" element={<AIAssistancePage />} />
       </Route>
     </Routes>

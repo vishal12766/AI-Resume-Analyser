@@ -67,10 +67,12 @@ const Progress = ({ analysis }) => {
   );
 
 
-  // Temporary job readiness calculation
-  const jobReadiness = Math.round(
-    (resumeScore + skillProgress) / 2
-  );
+  // Job readiness: prefer the real match score from "Match With My Resume",
+  // otherwise fall back to an estimate from the resume analysis
+  const jobReadiness =
+    typeof analysis.jobMatch?.averageMatch === "number"
+      ? analysis.jobMatch.averageMatch
+      : Math.round((resumeScore + skillProgress) / 2);
 
 
   // Overall progress

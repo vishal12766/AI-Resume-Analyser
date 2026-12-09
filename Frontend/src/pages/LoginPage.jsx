@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import Logo from "../components/logo";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../contexts/authContext";
-
+import { API } from "../config";
 
 const LoginPage = () => {
   const [Email, setEmail] = useState("");
@@ -15,7 +15,7 @@ const LoginPage = () => {
 
   const handleLogin = async (e) => {
     e.preventDefault();
-    const response = await fetch("http://localhost:3001/auth/login", {
+    const response = await fetch(`${API}/auth/login`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",

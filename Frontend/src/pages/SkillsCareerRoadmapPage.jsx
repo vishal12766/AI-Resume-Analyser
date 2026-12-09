@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useResume } from "../contexts/resumeContext";
-
-const API = "http://localhost:3001";
+import { API } from "../config";
 
 const STAGES = [
   { key: "beginner", label: "Beginner" },

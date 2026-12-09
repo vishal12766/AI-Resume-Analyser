@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useState } from "react";
 import { useResume } from "./resumeContext";
-
-const API = "http://localhost:3001";
+import { API } from "../config";
 
 const JobsContext = createContext();
 

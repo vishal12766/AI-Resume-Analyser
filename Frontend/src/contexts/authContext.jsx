@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import { API } from "../config";
 
 
 const AuthContext = createContext();
@@ -48,7 +49,7 @@ export const AuthProvider = ({ children }) => {
 
   const handleGoogleLogin = async (credential) => {
     try {
-      const response = await fetch("http://localhost:3001/auth/google", {
+      const response = await fetch(`${API}/auth/google`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -79,7 +80,7 @@ export const AuthProvider = ({ children }) => {
 
   const getUser = async () => {
     try {
-      const response = await fetch("http://localhost:3001/auth/me", {
+      const response = await fetch(`${API}/auth/me`, {
         method: "GET",
         credentials: "include",
       });
@@ -107,7 +108,7 @@ export const AuthProvider = ({ children }) => {
   const logout = async () => {
   try {
     const response = await fetch(
-      "http://localhost:3001/auth/logout",
+      `${API}/auth/logout`,
       {
         method: "POST",
         credentials: "include",

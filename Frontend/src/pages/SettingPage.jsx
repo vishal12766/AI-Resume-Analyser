@@ -1,7 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-
-const API = "http://localhost:3001";
+import { API } from "../config";
 
 const SettingPage = () => {
   const [currentPassword, setCurrentPassword] = useState("");

@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-
-const API = "http://localhost:3001";
+import { API } from "../config";
 
 const SUGGESTIONS = [
   "How can I improve my resume?",

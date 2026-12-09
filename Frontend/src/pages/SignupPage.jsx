@@ -2,6 +2,7 @@ import React, { useState,useEffect } from 'react'
 import Logo from '../components/logo'
 import { Link, useNavigate } from 'react-router'
 import { useAuth } from '../contexts/authContext'
+import { API } from '../config'
 
 
 
@@ -18,7 +19,7 @@ const SignupPage = () => {
 
   const handleSignup = async (e) =>{
     e.preventDefault();
-    const response =await fetch("http://localhost:3001/auth/signup",{
+    const response =await fetch(`${API}/auth/signup`,{
       method: "POST",
         headers: {
           "Content-Type": "application/json"

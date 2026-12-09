@@ -8,6 +8,15 @@ configDotenv();
 
 const googleClient = new OAuth2Client(process.env.GOOGLE_CLIENT_ID);
 
+// Cross-site cookies (Vercel frontend -> Render backend) require
+// SameSite=None + Secure. Locally over http we fall back to lax.
+// We treat the app as production when NODE_ENV is production OR the
+// configured frontend is served over https (Render doesn't always set
+// NODE_ENV, so this keeps deployed cookies correct).
+const isProd =
+  process.env.NODE_ENV === "production" ||
+  (process.env.FRONTEND_URL || "").startsWith("https");
+
 // ==========================================
 // GOOGLE LOGIN
 // ==========================================
@@ -59,8 +68,8 @@ export const googleLogin = async (req, res) => {
     // Set cookie
     res.cookie("token", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "lax",
+      secure: isProd,
+      sameSite: isProd ? "none" : "lax",
       maxAge: 24 * 60 * 60 * 1000,
     });
 
@@ -106,8 +115,8 @@ export const signup = async (req, res) => {
 
       res.cookie("token", token, {
         httpOnly: true,
-        secure: false,
-        sameSite: "lax",
+        secure: isProd,
+        sameSite: isProd ? "none" : "lax",
         maxAge: 1 * 24 * 60 * 60 * 1000,
       });
 
@@ -155,8 +164,8 @@ export const login = async (req, res) => {
 
     res.cookie("token", token, {
       httpOnly: true,
-      secure: false,
-      sameSite: "lax",
+      secure: isProd,
+      sameSite: isProd ? "none" : "lax",
       maxAge: 1 * 24 * 60 * 60 * 1000,
     });
 
@@ -207,8 +216,8 @@ export const me = async (req, res) => {
 export const logout = (req, res) => {
   res.clearCookie("token", {
     httpOnly: true,
-    secure: process.env.NODE_ENV === "production",
-    sameSite: "lax",
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
     path: "/",
   });
 

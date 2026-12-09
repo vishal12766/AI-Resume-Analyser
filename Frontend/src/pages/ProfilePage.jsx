@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useAuth } from "../contexts/authContext";
-
-const API = "http://localhost:3001";
+import { API } from "../config";
 
 const ProfilePage = () => {
   const { user: authUser, setUser } = useAuth();

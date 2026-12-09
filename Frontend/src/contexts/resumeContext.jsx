@@ -4,6 +4,7 @@ import React, {
   useEffect,
   useState,
 } from "react";
+import { API } from "../config";
 
 const ResumeContext = createContext();
 
@@ -33,7 +34,7 @@ export const ResumeProvider = ({ children }) => {
       try {
         // Get latest resume
         const resumeResponse = await fetch(
-          "http://localhost:3001/resume/latest",
+          `${API}/resume/latest`,
           {
             method: "GET",
             credentials: "include",
@@ -49,7 +50,7 @@ export const ResumeProvider = ({ children }) => {
 
         // Get latest analysis
         const analysisResponse = await fetch(
-          "http://localhost:3001/resume/analysis/latest",
+          `${API}/resume/analysis/latest`,
           {
             method: "GET",
             credentials: "include",
@@ -131,7 +132,7 @@ export const ResumeProvider = ({ children }) => {
       formData.append("resume", selectedFile);
 
       const response = await fetch(
-        "http://localhost:3001/resume/upload",
+        `${API}/resume/upload`,
         {
           method: "POST",
           credentials: "include",
@@ -185,7 +186,7 @@ export const ResumeProvider = ({ children }) => {
       setAnalyzing(true);
 
       const response = await fetch(
-        "http://localhost:3001/resume/analyze",
+        `${API}/resume/analyze`,
         {
           method: "POST",
           credentials: "include",
@@ -240,7 +241,7 @@ export const ResumeProvider = ({ children }) => {
   const getLatestAnalysis = async () => {
     try {
       const response = await fetch(
-        "http://localhost:3001/resume/analysis/latest",
+        `${API}/resume/analysis/latest`,
         {
           method: "GET",
           credentials: "include",

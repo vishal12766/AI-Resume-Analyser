@@ -10,8 +10,8 @@ import Jobsearch from "../components/jobsearch";
 import Progress from "../components/progress";
 
 import { useResume } from "../contexts/resumeContext";
+import { API } from "../config";
 
-const API = "http://localhost:3001";
 const STAGES = ["beginner", "intermediate", "advanced"];
 
 const Dashboard = () => {

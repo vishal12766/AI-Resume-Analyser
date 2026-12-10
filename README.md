@@ -4,8 +4,6 @@ An AI-powered career assistant that analyzes your resume against a target role, 
 
 Built as a full-stack MERN-style app: **React + Vite** frontend, **Node/Express + MongoDB** backend, with **Groq** (LLM) for AI features and **Adzuna** for job listings.
 
-![AI Career Copilot](Frontend/public/ai-career-copilot.png)
-
 ---
 
 ## Features
@@ -73,22 +71,6 @@ cd Backend
 npm install
 ```
 
-Create `Backend/.env`:
-
-```env
-# AI
-GROQ_API_KEY=your_groq_api_key
-
-# Auth
-JWT_SECRET=your_long_random_secret
-GOOGLE_CLIENT_ID=your_google_oauth_client_id
-
-# Job listings (free keys: https://developer.adzuna.com/)
-ADZUNA_APP_ID=your_adzuna_app_id
-ADZUNA_APP_KEY=your_adzuna_app_key
-ADZUNA_COUNTRY=in
-```
-
 Start the server:
 
 ```bash
@@ -96,19 +78,12 @@ node server.js
 ```
 
 The API runs at **http://localhost:3001**.
-(There is no `npm start` script — use `node server.js`, or `npx nodemon server.js` for auto-reload.)
 
 ### 2. Frontend
 
 ```bash
 cd Frontend
 npm install
-```
-
-Create `Frontend/.env`:
-
-```env
-VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
 
 Start the dev server:
@@ -118,24 +93,6 @@ npm run dev
 ```
 
 The app runs at **http://localhost:5173**.
-
-> **Note:** the backend CORS origin is fixed to `http://localhost:5173`. Change a port and you must update the CORS config in `Backend/server.js`.
-
----
-
-## Environment Variables
-
-| Variable | Where | Required | Purpose |
-| --- | --- | --- | --- |
-| `GROQ_API_KEY` | Backend | Yes | LLM calls (analysis, matching, chat) |
-| `JWT_SECRET` | Backend | Yes | Signs auth tokens |
-| `GOOGLE_CLIENT_ID` | Backend | Yes | Verifies Google ID tokens |
-| `ADZUNA_APP_ID` | Backend | For jobs | Adzuna job search |
-| `ADZUNA_APP_KEY` | Backend | For jobs | Adzuna job search |
-| `ADZUNA_COUNTRY` | Backend | No (default `in`) | Job market/region (`in`, `gb`, `us`, …) |
-| `VITE_GOOGLE_CLIENT_ID` | Frontend | Yes | Google Sign-In button |
-
-`Backend/.env` and `Frontend/.env` are gitignored — never commit real keys.
 
 ---
 
